@@ -2,13 +2,18 @@
 
 class BaseModel
 {
-    protected $db;
+    private $db;
     protected $table;
     protected $fillable = [];
 
     public function __construct()
     {
         $this->db = new Database();
+    }
+
+    public function getDb(): Database
+    {
+        return $this->db;
     }
 
     protected function store(array $values): void

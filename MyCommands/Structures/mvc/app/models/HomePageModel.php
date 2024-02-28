@@ -6,7 +6,8 @@ class HomePageModel extends BaseModel
 
     public function __construct()
     {
-        $this->db = new Database();
+        parent::__construct();
+        $this->db = new Database;
     }
 
     //Example of a query
