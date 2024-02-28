@@ -181,6 +181,7 @@ if (isset($argv[1])) {
         writeTerminalLine(["bold", "yellow"], " - create -m -c -v -a -d");
         writeTerminalLine(["bold", "yellow"], " - database [filenumber]");
         writeTerminalLine(["bold", "yellow"], " - localhost");
+        writeTerminalLine(["bold", "yellow"], " - dev");
         cancelScript();
     }
 }
