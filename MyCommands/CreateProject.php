@@ -48,6 +48,10 @@ if ($argc > 1) {
 
 
             writeTerminalLine(["bold", "green"], "\n Project created");
+
+            chdir($dir);
+            shell_exec("npm i");
+
             cancelScript();
         } else {
             writeTerminalLine(["bold", "red"], "Expected project name");
