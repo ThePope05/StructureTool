@@ -22,7 +22,7 @@ $terminalStyles = [
 
 if ($argc > 1) {
 
-    if ($argv[1] == "-v"){
+    if ($argv[1] == "-v") {
         writeTerminalLine(["bold", "green"], "¯\_(ツ)_/¯ no clue");
         cancelScript();
     }
@@ -74,33 +74,37 @@ if ($argc > 1) {
     cancelScript();
 }
 
-function scanCopyDir($dir = "", $exampleDir = "")
+function scanCopyDir($target_dir = "", $working_dir = "")
 {
-    $allFiles = scandir($exampleDir);
-    $toScan = [];
+    $allFiles = scandir($working_dir . "/");
 
     foreach ($allFiles as $file) {
-        if ($file != "." && $file != "..") {
-            if (!is_dir($exampleDir . "/" . $file)) {
-                $fileCopy = copy($exampleDir . "/" . $file, $dir . "/" . $file);
-                if ($fileCopy) {
-                    writeTerminalLine(["bold", "green"], "Created " . $file);
-                } else {
-                    writeTerminalLine(["bold", "red"], "Failed to create " . $file);
-                    unlink($dir);
-                    cancelScript();
-                }
-            } else {
-                $newDir = mkdir($dir . "/" . $file, 0777);
-                if ($newDir) {
-                    writeTerminalLine(["bold", "green"], "Created " . $file);
+        if ($file == "." || $file == "..")
+            continue;
 
-                    scanCopyDir($dir . "/" . $file . "/", $exampleDir . "/" . $file . "/");
-                } else {
-                    writeTerminalLine(["bold", "red"], "Failed to create " . $file);
-                    unlink($dir);
-                    cancelScript();
-                }
+        $target_file_location = $target_dir . "/" . $file;
+        $working_file_location = $working_dir . "/" . $file;
+
+        if (!is_dir($working_file_location)) {
+            $fileCopy = copy($working_file_location, $target_file_location);
+            if ($fileCopy) {
+                writeTerminalLine(["bold", "green"], "Created " . $file);
+            } else {
+                writeTerminalLine(["bold", "red"], "Failed to create " . $file);
+                unlink($target_dir);
+                cancelScript();
+            }
+        } else {
+            if (substr($target_file_location, -4) == ".git")
+                continue;
+
+            $newDir = mkdir($target_file_location, 0777);
+            if ($newDir) {
+                scanCopyDir($target_file_location, $working_file_location);
+            } else {
+                writeTerminalLine(["bold", "red"], "Failed to create " . $file);
+                unlink($target_dir);
+                cancelScript();
             }
         }
     }
