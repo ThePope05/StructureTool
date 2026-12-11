@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="Assets/Styling/style.css">
-    <title>New project</title>
+    <link rel="stylesheet" href="Assets/styling/output.css">
+    <title>Homepage</title>
 </head>
+
 <body>
-    
-    <script src="Assets/Js/script.js"></script>
+    <?php $this->component('PageTitle', ['title' => 'Welcome']); ?>
 </body>
+
 </html>
